@@ -42,7 +42,9 @@ Game 档低温即预转 30%，避免开局几秒钟 CPU 在冷态下直接撞温
 
 ### 方式一：安装包（推荐）
 
-下载 [`dist-installer/tcc-g15-custom-setup-2.0.0.exe`](dist-installer/tcc-g15-custom-setup-2.0.0.exe)，双击运行。
+前往 [Releases](https://github.com/s1oopX/tcc-g15-custom/releases/latest) 下载 `tcc-g15-custom-setup-2.0.0.exe`，双击运行。
+
+直链：<https://github.com/s1oopX/tcc-g15-custom/releases/download/v2.0.0/tcc-g15-custom-setup-2.0.0.exe>
 
 - 安装向导支持简体中文
 - 可选创建桌面快捷方式
@@ -155,7 +157,7 @@ GUI/                       PySide6 界面
 icons/                     图标
 logs/                      本机游戏采样数据与采样脚本
 dist/                      PyInstaller 输出
-dist-installer/            安装包输出
+dist-installer/            安装包输出（发布时上传到 GitHub Releases）
 ```
 
 ## 致谢与许可
