@@ -112,7 +112,7 @@ class TCC_GUI(QtWidgets.QWidget):
     FAILSAFE_TRIGGER_DELAY_SEC = 8
     FAILSAFE_RESET_AFTER_TEMP_IS_OK_FOR_SEC = 60
     APP_NAME = "Thermal Control Center for Dell G15"
-    APP_VERSION = "2.0.0-custom"
+    APP_VERSION = "2.0.1-custom"
     APP_DESCRIPTION = "Custom build: fan curves for i7-10870H + RTX 3060 Laptop"
     APP_URL = "github.com/AlexIII/tcc-g15"
 
@@ -547,3 +547,4 @@ def runApp(startMinimized = False) -> int:
         mainWindow.show()
 
     return app.exec()
+

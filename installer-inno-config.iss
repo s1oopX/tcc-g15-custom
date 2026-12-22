@@ -2,7 +2,7 @@
 ; Based on the upstream tcc-g15 installer script by AlexIII (GPLv3)
 
 #define MyAppName "Thermal Control Center Custom"
-#define MyAppVersion "2.0.0"
+#define MyAppVersion "2.0.1"
 #define MyAppPublisher "s1oopX"
 #define MyAppURL "https://github.com/s1oopX/tcc-g15-custom"
 #define MyAppExeName "tcc-g15.exe"
@@ -45,6 +45,7 @@ Source: ".\dist\tcc-g15\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
 Source: ".\dist\tcc-g15\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: ".\README.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: ".\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
+Source: ".\register-autostart.ps1"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
@@ -86,14 +87,19 @@ end;
 procedure CurStepChanged(CurStep: TSetupStep);
 var
   ResultCode: Integer;
-  ExePath: String;
+  ScriptPath: String;
 begin
   if (CurStep = ssPostInstall) and WizardIsTaskSelected('autostart') then
   begin
-    ExePath := ExpandConstant('{app}\{#MyAppExeName}');
-    // Register a logon task running at highest privilege, minimised to tray
-    Exec('schtasks.exe',
-      '/Create /TN TCC_Custom /SC ONLOGON /RL HIGHEST /F /TR "' + ExePath + ' --minimized"',
-      '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+    // Register a logon task running at highest privilege, minimised to tray.
+    // Done through the ScheduledTasks cmdlets because schtasks.exe /TR splits
+    // unquoted paths containing spaces (e.g. "C:\Program Files\...").
+    ScriptPath := ExpandConstant('{app}\register-autostart.ps1');
+    if (not Exec('powershell.exe',
+          '-NoProfile -ExecutionPolicy Bypass -File "' + ScriptPath + '"',
+          '', SW_HIDE, ewWaitUntilTerminated, ResultCode)) or (ResultCode <> 0) then
+      MsgBox('Could not register the autostart task (exit code ' + IntToStr(ResultCode) + ').' + #13#10 +
+             'You can still run the app manually, or re-run this installer as administrator.',
+             mbError, MB_OK);
   end;
 end;

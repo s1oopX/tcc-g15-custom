@@ -42,9 +42,9 @@ Game 档低温即预转 30%，避免开局几秒钟 CPU 在冷态下直接撞温
 
 ### 方式一：安装包（推荐）
 
-前往 [Releases](https://github.com/s1oopX/tcc-g15-custom/releases/latest) 下载 `tcc-g15-custom-setup-2.0.0.exe`，双击运行。
+前往 [Releases](https://github.com/s1oopX/tcc-g15-custom/releases/latest) 下载 `tcc-g15-custom-setup-2.0.1.exe`，双击运行。
 
-直链：<https://github.com/s1oopX/tcc-g15-custom/releases/download/v2.0.0/tcc-g15-custom-setup-2.0.0.exe>
+直链：<https://github.com/s1oopX/tcc-g15-custom/releases/download/v2.0.1/tcc-g15-custom-setup-2.0.1.exe>
 
 - 安装向导支持简体中文
 - 可选创建桌面快捷方式
@@ -152,6 +152,7 @@ tcc-g15.py                 入口
 tcc_g15_task.xml           自启任务模板
 installer-inno-config.iss  Inno Setup 脚本
 make-release.bat           一键构建
+register-autostart.ps1     安装时注册开机自启任务（计划任务）
 Backend/                   AWCC WMI 封装、风扇曲线控制器
 GUI/                       PySide6 界面
 icons/                     图标

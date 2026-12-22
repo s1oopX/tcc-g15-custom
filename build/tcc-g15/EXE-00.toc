@@ -72,7 +72,7 @@
  [],
  False,
  False,
- 1797931049,
+ 1797932048,
  [('runw.exe',
    'C:\\Users\\28987\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\bootloader\\Windows-64bit-intel\\runw.exe',
    'EXECUTABLE')],
